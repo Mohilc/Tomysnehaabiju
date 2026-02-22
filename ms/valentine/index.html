@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="A cute interactive Valentine's Day card with adorable animations and a sweet surprise!" />
+  <title>💕 Will You Be My Valentine? 💕</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== BACKGROUND ELEMENTS ===== -->
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+  <div class="sparkle-container" id="sparkleContainer" aria-hidden="true"></div>
+  <div class="confetti-container" id="confettiContainer" aria-hidden="true"></div>
+
+  <!-- ===== MAIN CARD ===== -->
+  <div class="valentine-card" id="valentineCard">
+    <h1 class="valentine-title">
+      <span class="heart-emoji">💗</span> Will you be my Valentine? <span class="heart-emoji">💗</span>
+    </h1>
+    <p class="valentine-subtitle">~ You make my heart go flutter ~</p>
+
+    <!-- COUPLE IMAGE -->
+    <div class="couple-container" id="coupleContainer">
+      <div class="mini-heart">💕</div>
+      <div class="mini-heart">💖</div>
+      <div class="mini-heart">💗</div>
+      <div class="mini-heart">💕</div>
+      <div class="mini-heart">💖</div>
+      <img src="./image/WhatsApp_Image_2026-02-11_at_10.54.54_PM-removebg-preview.png" alt="Cute couple"
+        style="width: 100%; height: 100%; object-fit: contain;" />
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="buttons-container" id="buttonsContainer">
+      <button class="btn btn-yes" id="btnYes" onclick="handleYes()">💖 Yes!</button>
+      <button class="btn btn-no" id="btnNo">😢 No</button>
+      <div class="dodge-msg" id="dodgeMsg"></div>
+    </div>
+  </div>
+
+  <!-- ===== CELEBRATION OVERLAY ===== -->
+  <div class="celebration-overlay" id="celebrationOverlay">
+    <div class="celebration-content">
+      <span class="big-heart">💖</span>
+      <h1>Yaaay! 🥰</h1>
+      <p>In this big world, I found you at the most unexpected time, in the most unexpected way… and somehow, you became
+        my everything</p>
+      <p style="margin-top: 15px; font-weight: 700;">Happy Valentine's Day, my devathaiyaaaa! 💕</p>
+      <div class="sub-hearts">💕🥰💕🥰💕</div>
+
+      <!-- ===== IMPORTANT DAYS ===== -->
+      <div class="important-days-section">
+        <h2 class="important-days-title">💕 Our Important Days 💕</h2>
+        <div class="calendars-container">
+
+          <!-- AUGUST 2025 -->
+          <div class="calendar-card">
+            <div class="calendar-month-header">💘 August 2025</div>
+            <div class="calendar-grid">
+              <span class="calendar-day-label">Su</span><span class="calendar-day-label">Mo</span><span
+                class="calendar-day-label">Tu</span><span class="calendar-day-label">We</span><span
+                class="calendar-day-label">Th</span><span class="calendar-day-label">Fr</span><span
+                class="calendar-day-label">Sa</span>
+              <span class="calendar-day empty"></span><span class="calendar-day empty"></span><span
+                class="calendar-day empty"></span><span class="calendar-day empty"></span><span
+                class="calendar-day empty"></span>
+              <span class="calendar-day">1</span><span class="calendar-day">2</span><span
+                class="calendar-day">3</span><span class="calendar-day">4</span><span class="calendar-day">5</span><span
+                class="calendar-day">6</span><span class="calendar-day">7</span><span class="calendar-day">8</span><span
+                class="calendar-day">9</span><span class="calendar-day">10</span><span
+                class="calendar-day">11</span><span class="calendar-day">12</span><span
+                class="calendar-day">13</span><span class="calendar-day">14</span><span
+                class="calendar-day">15</span><span class="calendar-day">16</span><span
+                class="calendar-day">17</span><span class="calendar-day">18</span><span
+                class="calendar-day">19</span><span class="calendar-day">20</span>
+              <span class="calendar-day highlight">21</span><span class="calendar-day">22</span><span
+                class="calendar-day">23</span><span class="calendar-day">24</span><span
+                class="calendar-day">25</span><span class="calendar-day">26</span><span
+                class="calendar-day">27</span><span class="calendar-day">28</span><span
+                class="calendar-day">29</span><span class="calendar-day">30</span><span class="calendar-day">31</span>
+            </div>
+            <div class="calendar-event"><span class="event-emoji">💍</span> I proposed to her</div>
+          </div>
+
+          <!-- DECEMBER 2025 -->
+          <div class="calendar-card">
+            <div class="calendar-month-header">🎄 December 2025</div>
+            <div class="calendar-grid">
+              <span class="calendar-day-label">Su</span><span class="calendar-day-label">Mo</span><span
+                class="calendar-day-label">Tu</span><span class="calendar-day-label">We</span><span
+                class="calendar-day-label">Th</span><span class="calendar-day-label">Fr</span><span
+                class="calendar-day-label">Sa</span>
+              <span class="calendar-day empty"></span>
+              <span class="calendar-day">1</span><span class="calendar-day">2</span><span
+                class="calendar-day">3</span><span class="calendar-day highlight">4</span><span
+                class="calendar-day">5</span><span class="calendar-day">6</span><span class="calendar-day">7</span><span
+                class="calendar-day">8</span><span class="calendar-day">9</span><span
+                class="calendar-day">10</span><span class="calendar-day">11</span><span
+                class="calendar-day">12</span><span class="calendar-day">13</span><span
+                class="calendar-day">14</span><span class="calendar-day">15</span><span
+                class="calendar-day">16</span><span class="calendar-day">17</span><span
+                class="calendar-day">18</span><span class="calendar-day">19</span><span
+                class="calendar-day">20</span><span class="calendar-day">21</span><span
+                class="calendar-day">22</span><span class="calendar-day">23</span><span
+                class="calendar-day">24</span><span class="calendar-day">25</span><span
+                class="calendar-day">26</span><span class="calendar-day">27</span><span
+                class="calendar-day">28</span><span class="calendar-day">29</span><span
+                class="calendar-day">30</span><span class="calendar-day">31</span>
+            </div>
+            <div class="calendar-event"><span class="event-emoji">💖</span> She said YES!</div>
+          </div>
+
+          <!-- JANUARY 2026 -->
+          <div class="calendar-card">
+            <div class="calendar-month-header">✨ January 2026</div>
+            <div class="calendar-grid">
+              <span class="calendar-day-label">Su</span><span class="calendar-day-label">Mo</span><span
+                class="calendar-day-label">Tu</span><span class="calendar-day-label">We</span><span
+                class="calendar-day-label">Th</span><span class="calendar-day-label">Fr</span><span
+                class="calendar-day-label">Sa</span>
+              <span class="calendar-day empty"></span><span class="calendar-day empty"></span><span
+                class="calendar-day empty"></span><span class="calendar-day empty"></span>
+              <span class="calendar-day">1</span><span class="calendar-day">2</span><span
+                class="calendar-day">3</span><span class="calendar-day">4</span><span class="calendar-day">5</span><span
+                class="calendar-day">6</span><span class="calendar-day">7</span><span class="calendar-day">8</span><span
+                class="calendar-day">9</span>
+              <span class="calendar-day highlight">10</span><span class="calendar-day">11</span><span
+                class="calendar-day">12</span><span class="calendar-day">13</span><span
+                class="calendar-day">14</span><span class="calendar-day">15</span><span
+                class="calendar-day">16</span><span class="calendar-day">17</span><span
+                class="calendar-day">18</span><span class="calendar-day">19</span><span
+                class="calendar-day">20</span><span class="calendar-day">21</span><span
+                class="calendar-day">22</span><span class="calendar-day">23</span><span
+                class="calendar-day">24</span><span class="calendar-day">25</span><span
+                class="calendar-day">26</span><span class="calendar-day">27</span><span
+                class="calendar-day">28</span><span class="calendar-day">29</span><span
+                class="calendar-day">30</span><span class="calendar-day">31</span>
+            </div>
+            <div class="calendar-event"><span class="event-emoji">💬</span> First "I Love You" Message💕</div>
+          </div>
+
+          <!-- FEBRUARY 2026 -->
+          <div class="calendar-card">
+            <div class="calendar-month-header">� February 2026</div>
+            <div class="calendar-grid">
+              <span class="calendar-day-label">Su</span><span class="calendar-day-label">Mo</span><span
+                class="calendar-day-label">Tu</span><span class="calendar-day-label">We</span><span
+                class="calendar-day-label">Th</span><span class="calendar-day-label">Fr</span><span
+                class="calendar-day-label">Sa</span>
+              <span class="calendar-day">1</span><span class="calendar-day">2</span><span
+                class="calendar-day">3</span><span class="calendar-day">4</span><span class="calendar-day">5</span><span
+                class="calendar-day">6</span><span class="calendar-day">7</span><span class="calendar-day">8</span><span
+                class="calendar-day">9</span><span class="calendar-day">10</span><span
+                class="calendar-day">11</span><span class="calendar-day">12</span><span
+                class="calendar-day">13</span><span class="calendar-day">14</span><span
+                class="calendar-day">15</span><span class="calendar-day">16</span>
+              <span class="calendar-day highlight">17</span><span class="calendar-day">18</span><span
+                class="calendar-day">19</span><span class="calendar-day">20</span><span
+                class="calendar-day">21</span><span class="calendar-day highlight">22</span><span
+                class="calendar-day">23</span><span class="calendar-day">24</span><span
+                class="calendar-day">25</span><span class="calendar-day">26</span><span
+                class="calendar-day">27</span><span class="calendar-day">28</span>
+            </div>
+            <div class="calendar-event"><span class="event-emoji">🚲</span> 17 - First Bike Ride Together! 💕</div>
+            <div class="calendar-event"><span class="event-emoji">💋</span> 22 - Our First Kiss! 💕</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== LOVE LETTER SECTION (INLINE) ===== -->
+      <div class="love-letter-section">
+        <h2 class="important-days-title">💌 Special Letters For You 💌</h2>
+        <div class="letter-hint">✨ Tap the seals to open ✨</div>
+        <div class="envelopes-grid">
+
+          <!-- LETTER 1: English -->
+          <div class="letter-container-card">
+            <div class="calendar-month-header">A Promise to You 💘</div>
+            <div class="envelope-wrapper">
+              <div class="envelope" id="envelope1">
+                <div class="envelope-back"></div>
+                <div class="envelope-flap">
+                  <div class="envelope-flap-inner"></div>
+                </div>
+                <div class="wax-seal">❤️</div>
+                <div class="letter-paper">
+                  <div class="letter-greeting">My Dearest Thangameyyy 💗</div>
+                  <div class="letter-body">
+                    <p>From the moment you came into my life, everything changed. The sky looks more beautiful, the
+                      stars shine brighter, and every song reminds me of you.</p>
+                    <p>You are not just my love — you are my best friend, my safe place, and my forever favorite person.
+                      Every moment with you feels like a dream I never want to wake up from.</p>
+                    <p>Thank you for choosing me, for loving me, and for making every ordinary day feel extraordinary.
+                      💕</p>
+                    <p>You are the most beautiful chapter of my life, and I can't wait to write every future page with
+                      you by my side.</p>
+                  </div>
+                  <div class="letter-divider">• ♥ • ♥ • ♥ •</div>
+                  <div class="letter-sign">Forever &amp; Always Yours mohileee 💕 <span class="sign-heart">💖</span>
+                  </div>
+                </div>
+                <div class="envelope-front"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LETTER 2: Malayalam Image Popup -->
+          <div class="letter-container-card">
+            <div class="calendar-month-header">A Heartfelt Message 🌹</div>
+            <div class="envelope-wrapper">
+              <div class="envelope" id="envelope2">
+                <div class="envelope-back"></div>
+                <div class="envelope-flap">
+                  <div class="envelope-flap-inner"></div>
+                </div>
+                <div class="wax-seal">💖</div>
+
+                <!-- The Image Letter -->
+                <div class="letter-paper image-letter">
+                  <img src="./image/2.png" alt="My Dear Letter" class="popping-letter-img">
+                  <div class="image-hint">✨ Tap to see full ✨</div>
+                </div>
+
+                <div class="envelope-front"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== FAVORITE GALLERY SECTION ===== -->
+          <div class="fav-gallery-section">
+            <h2 class="important-days-title">📸 Our Favorite Moments 📸</h2>
+            <div class="gallery-grid">
+
+              <div class="gallery-item" style="--i:1">
+                <div class="gallery-card">
+                  <img src="./image/onam first pic.jpeg" alt="Onam Memory" class="gallery-img">
+                  <div class="gallery-label">Where it all began 🌸</div>
+                </div>
+              </div>
+
+              <div class="gallery-item" style="--i:2">
+                <div class="gallery-card">
+                  <img src="./image/idec smitted 2nd pic.jpeg" alt="Smitted Memory" class="gallery-img">
+                  <div class="gallery-label">That Smile... ✨</div>
+                </div>
+              </div>
+              <div class="gallery-item" style="--i:2">
+                <div class="gallery-card">
+                  <img src="./image/bison meeroris in idecs.jpeg" alt="Smitted Memory" class="gallery-img">
+                  <div class="gallery-label">bison movie inspirtion keetiya sytham... ✨</div>
+                </div>
+              </div>
+
+              <div class="gallery-item" style="--i:3">
+                <div class="gallery-card">
+                  <img src="./image/bekal fort 3nd pic.jpeg" alt="Bekal Fort" class="gallery-img">
+                  <div class="gallery-label">Bekal Fort 🏰</div>
+                </div>
+              </div>
+
+              <div class="gallery-item" style="--i:4">
+                <div class="gallery-card">
+                  <img src="./image/beach 4 pic.jpeg" alt="Beach Day" class="gallery-img">
+                  <div class="gallery-label">Beach Sunsets 🌊</div>
+                </div>
+              </div>
+
+              <div class="gallery-item" style="--i:5">
+                <div class="gallery-card">
+                  <img src="./image/flashmon thadanva 5pic.jpeg" alt="Flashmob Memory" class="gallery-img">
+                  <div class="gallery-label">Crazy Moments Together 💃</div>
+                </div>
+              </div>
+
+              <div class="gallery-item" style="--i:6">
+                <div class="gallery-card">
+                  <img src="./image/charlei kolam.jpeg" alt="Charlei Kolam" class="gallery-img">
+                  <div class="gallery-label">Charlei Kolam 🎨✨</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ===== SONG SECTION ===== -->
+          <div class="song-section">
+            <h2 class="important-days-title">🎵 Our Special Playlist 🎵</h2>
+            <div class="song-playlist-container">
+
+              <!-- Song 1 -->
+              <div class="song-card" style="--i:1">
+                <div class="music-icon">🎵</div>
+                <p class="song-description">"When I hear this song, I sense you. I don't know why, but I do."</p>
+                <a href="https://youtu.be/My_S68DAAPg?si=NvKbQre7SGtEPt5O" target="_blank" class="song-play-btn">
+                  <span class="play-icon">▶</span> Sense of You
+                </a>
+                <div class="equalizer">
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                </div>
+              </div>
+
+              <!-- Song 2 -->
+              <div class="song-card" style="--i:2">
+                <div class="music-icon">💃</div>
+                <p class="song-description">"When hearing this, I see you dance in song..."</p>
+                <a href="https://youtu.be/p7GmO8ewjmw?si=Qmky9mn3elowgS7T" target="_blank" class="song-play-btn">
+                  <span class="play-icon">▶</span> See You Dance
+                </a>
+                <div class="equalizer">
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                </div>
+              </div>
+
+              <!-- Song 3 -->
+              <div class="song-card" style="--i:3">
+                <div class="music-icon">⌛</div>
+                <p class="song-description">"This song reminds me of the waiting period for your confirmation."</p>
+                <a href="https://youtu.be/BQE2hrC_gFo?si=EgYtBBQCvTXVzQ0u" target="_blank" class="song-play-btn">
+                  <span class="play-icon">▶</span> The Waiting Period
+                </a>
+                <div class="equalizer">
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                </div>
+              </div>
+
+              <!-- Song 4 -->
+              <div class="song-card" style="--i:4">
+                <div class="music-icon">💖</div>
+                <p class="song-description">"My special request for you, my love..."</p>
+                <a href="https://youtu.be/shx181dOikw?si=Dw30shvpvQ6NaRK1" target="_blank" class="song-play-btn">
+                  <span class="play-icon">▶</span> My Request
+                </a>
+                <div class="equalizer">
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                </div>
+              </div>
+
+              <!-- Song 5 -->
+              <div class="song-card" style="--i:5">
+                <div class="music-icon">💍</div>
+                <p class="song-description">"Because you are my everything... you are my Thagameyyy."</p>
+                <a href="https://youtu.be/4bZ-MAOLbGc?si=94pRPB68-XS19jtK" target="_blank" class="song-play-btn">
+                  <span class="play-icon">▶</span> My Thagameyyy
+                </a>
+                <div class="equalizer">
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                </div>
+              </div>
+
+              <!-- Song 6 -->
+              <div class="song-card" style="--i:6">
+                <div class="music-icon">💭</div>
+                <p class="song-description">"Why love, why not love... now I understand everything."</p>
+                <a href="https://youtu.be/NChfa1rmknk?si=XL3SRG3nJQGTVOJo" target="_blank" class="song-play-btn">
+                  <span class="play-icon">▶</span> Why Love Why Not
+                </a>
+                <div class="equalizer">
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <script src="script.js"></script>
+</body>
+
+</html>
